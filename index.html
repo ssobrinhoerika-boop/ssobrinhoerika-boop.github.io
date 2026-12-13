@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="Ofício Médico: tecnologia, organização e conhecimento para apoiar a prática médica e o cuidado em saúde.">
+  <title>Ofício Médico | Tecnologia e formação</title>
+  <style>
+    :root {
+      --ink: #25353d;
+      --ink-soft: #52636a;
+      --blue: #607985;
+      --blue-dark: #3f5964;
+      --gold: #b8965a;
+      --gold-light: #e5d8bf;
+      --paper: #f7f5f0;
+      --white: #fffefa;
+      --line: #dedbd2;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .wrap { width: min(1140px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { color: var(--blue-dark); font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .site-header { position: relative; z-index: 2; border-bottom: 1px solid rgba(37,53,61,.12); background: rgba(247,245,240,.94); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--blue-dark); font-family: var(--serif); font-size: 1.16rem; }
+    .brand-name { font-family: var(--serif); font-size: 1.15rem; letter-spacing: .025em; }
+    nav { display: flex; align-items: center; gap: 28px; }
+    nav a { color: var(--ink-soft); font-size: .89rem; text-decoration: none; }
+    nav a:hover { color: var(--blue-dark); }
+    .nav-cta, .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 0 20px; border: 1px solid var(--blue-dark); border-radius: 2px; color: var(--white); background: var(--blue-dark); font-size: .9rem; font-weight: 650; text-decoration: none; transition: background .18s ease, transform .18s ease; }
+    .nav-cta:hover, .button:hover { transform: translateY(-1px); background: var(--ink); }
+    .button.secondary { color: var(--blue-dark); background: transparent; }
+    .button.secondary:hover { color: var(--white); background: var(--blue-dark); }
+    .hero { position: relative; overflow: hidden; padding: 112px 0 104px; background: radial-gradient(ellipse at 80% 30%, rgba(184,150,90,.12), transparent 28%), linear-gradient(115deg, #f7f5f0 0%, #f1f0eb 65%, #e9ecea 100%); }
+    .hero::after { position: absolute; right: -110px; bottom: -270px; width: 580px; height: 580px; border: 1px solid rgba(184,150,90,.35); border-radius: 50%; content: ""; }
+    .hero-inner { position: relative; z-index: 1; max-width: 760px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.025em; }
+    h1 { max-width: 740px; margin: 20px 0 18px; font-size: clamp(2.7rem, 6vw, 5.1rem); line-height: 1.05; }
+    h1 em { color: var(--blue-dark); font-weight: 400; }
+    .hero-copy { max-width: 590px; margin-bottom: 30px; color: var(--ink-soft); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 34px; color: #6e7778; font-size: .83rem; }
+    .section { padding: 88px 0; }
+    .section-heading { max-width: 650px; margin-bottom: 38px; }
+    h2 { margin: 12px 0 12px; font-size: clamp(2.05rem, 4vw, 3.25rem); line-height: 1.13; }
+    .section-heading p, .muted { color: var(--ink-soft); }
+    .product-section { background: var(--white); }
+    .product-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; }
+    .product-card { min-height: 310px; padding: 34px; border: 1px solid var(--line); background: #fff; }
+    .product-card.primary { position: relative; overflow: hidden; color: var(--white); border-color: var(--blue-dark); background: var(--blue-dark); }
+    .product-card.primary::after { position: absolute; right: -80px; bottom: -155px; width: 340px; height: 340px; border: 1px solid rgba(229,216,191,.45); border-radius: 50%; content: ""; }
+    .product-card.primary .eyebrow, .product-card.primary .muted { color: #e5d8bf; }
+    .product-card h3 { margin: 18px 0 10px; font-family: var(--serif); font-size: 2rem; font-weight: 400; line-height: 1.15; }
+    .product-card p { max-width: 500px; }
+    .product-card .button { position: relative; z-index: 1; margin-top: 14px; color: var(--blue-dark); border-color: var(--gold-light); background: var(--gold-light); }
+    .product-card .button:hover { background: #f1e6d1; }
+    .status { display: inline-block; padding: 5px 10px; border: 1px solid rgba(184,150,90,.6); border-radius: 99px; color: var(--blue-dark); font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .product-card.primary .status { color: #fff; border-color: rgba(255,255,255,.42); }
+    .editorial { display: grid; grid-template-columns: 1fr .75fr; gap: 60px; align-items: center; }
+    .editorial-card { padding: 34px; border-left: 3px solid var(--gold); background: #eeece5; }
+    .editorial-card .eyebrow { margin-bottom: 14px; }
+    .editorial-card h3 { margin-bottom: 10px; font-family: var(--serif); font-size: 1.65rem; font-weight: 400; }
+    .editorial-card a { display: inline-block; margin-top: 12px; color: var(--blue-dark); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .about { color: var(--white); background: #344b55; }
+    .about .eyebrow { color: var(--gold-light); }
+    .about-grid { display: grid; grid-template-columns: .75fr 1fr; gap: 60px; align-items: start; }
+    .about h2 { max-width: 480px; }
+    .about p { max-width: 640px; color: #e2e7e7; }
+    .about .button { margin-top: 8px; color: var(--ink); border-color: var(--gold-light); background: var(--gold-light); }
+    footer { padding: 30px 0; color: #687477; background: #eeece5; font-size: .83rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 600px); }
+      .header-inner { min-height: 72px; }
+      nav { gap: 14px; }
+      nav a:not(.nav-cta) { display: none; }
+      .nav-cta { min-height: 40px; padding: 0 13px; font-size: .82rem; }
+      .hero { padding: 82px 0 76px; }
+      .section { padding: 68px 0; }
+      .product-grid, .editorial, .about-grid { grid-template-columns: 1fr; gap: 18px; }
+      .product-card { min-height: 0; padding: 28px; }
+      .editorial-card { margin-top: 8px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="Ofício Médico — início">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span class="brand-name">Ofício Médico</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#solucoes">Soluções</a>
+        <a href="#conteudos">Conteúdos</a>
+        <a href="#sobre">Sobre</a>
+        <a class="nav-cta" href="#oficio-agenda">Ofício Agenda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-inner">
+        <div class="eyebrow">Tecnologia e formação para médicos</div>
+        <h1>Mais tempo para cuidar.<br><em>Menos burocracia</em> no caminho.</h1>
+        <p class="hero-copy">Ferramentas e conhecimento para apoiar uma prática médica mais organizada — com informação útil para profissionais, pacientes e famílias.</p>
+        <div class="actions">
+          <a class="button" href="#oficio-agenda">Conheça o Ofício Agenda</a>
+          <a class="button secondary" href="/ciencia-que-cuida/">Leia Ciência que Cuida</a>
+        </div>
+        <p class="hero-note">Um ecossistema criado por Dra. Erika Sobrinho.</p>
+      </div>
+    </section>
+
+    <section class="section product-section" id="solucoes">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">Soluções</div>
+          <h2>Um começo mais organizado para a rotina médica.</h2>
+          <p>O Ofício Médico reúne recursos em desenvolvimento para simplificar tarefas administrativas e apoiar a formação profissional.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card primary" id="oficio-agenda">
+            <span class="status">Primeiro produto</span>
+            <h3>Ofício Agenda</h3>
+            <p class="muted">Uma agenda digital para facilitar o agendamento e a organização da rotina do consultório, com apoio humano e tecnologia.</p>
+            <a class="button" href="https://www.instagram.com/draerikasobrinho/" target="_blank" rel="noopener noreferrer">Acompanhe as novidades</a>
+          </article>
+          <article class="product-card">
+            <span class="status">Em desenvolvimento</span>
+            <h3>Outros recursos</h3>
+            <p class="muted">Novas ferramentas e materiais de formação estão sendo preparados para apoiar médicos em diferentes etapas da prática.</p>
+            <p class="muted">As informações serão divulgadas quando cada recurso estiver pronto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="conteudos">
+      <div class="wrap editorial">
+        <div>
+          <div class="eyebrow">Ciência que Cuida</div>
+          <h2>Conhecimento que orienta o cuidado.</h2>
+          <p class="muted">Newsletters e conteúdos de educação em saúde, em linguagem clara e com referências para quem quer aprender e cuidar melhor.</p>
+        </div>
+        <aside class="editorial-card">
+          <div class="eyebrow">Leitura e atualização</div>
+          <h3>Ciência que Cuida</h3>
+          <p class="muted">Acesse as edições publicadas e acompanhe os próximos temas.</p>
+          <a href="/ciencia-que-cuida/">Ver as edições →</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section about" id="sobre">
+      <div class="wrap about-grid">
+        <div>
+          <div class="eyebrow">Sobre o Ofício Médico</div>
+          <h2>Tecnologia que acompanha. Conhecimento que aproxima.</h2>
+        </div>
+        <div>
+          <p>O Ofício Médico nasceu para tornar mais simples a parte administrativa do trabalho médico e aproximar profissionais, pacientes e famílias de informações confiáveis.</p>
+          <p>O projeto é conduzido por Dra. Erika Sobrinho e cresce por etapas, com atenção à utilidade, à responsabilidade e ao cuidado com as pessoas.</p>
+          <a class="button" href="https://www.instagram.com/draerikasobrinho/" target="_blank" rel="noopener noreferrer">Instagram profissional</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 Ofício Médico · Dra. Erika Sobrinho</div>
+      <div class="footer-links">
+        <a href="/ciencia-que-cuida/">Ciência que Cuida</a>
+        <a href="https://www.instagram.com/draerikasobrinho/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
