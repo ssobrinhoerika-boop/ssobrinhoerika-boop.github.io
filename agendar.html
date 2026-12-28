@@ -9,8 +9,66 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Tema do agendamento, adaptado do assistente da clínica. */
+.agenda-page {
+  --agenda-navy: #14264a;
+  --agenda-gold: #c6a15b;
+  --agenda-cream: #f1dca7;
+  --agenda-mist: #eef1f7;
+}
+.agenda-page .agenda-box {
+  max-width: 820px;
+  border: 1px solid var(--agenda-gold);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(20, 38, 74, .12);
+  background: #fff;
+}
+.agenda-page .agenda-heading {
+  padding: 12px 16px;
+  background: var(--agenda-navy);
+  color: var(--agenda-cream);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+.agenda-page .agenda-heading h2 {
+  margin: 0;
+  color: inherit;
+  font: 600 1.125rem/1.4 system-ui, sans-serif;
+}
+.agenda-page .agenda-heading p {
+  margin: 2px 0 0;
+  color: #fff;
+  font-size: .875rem;
+}
+.agenda-page .agenda-box iframe {
+  background: var(--agenda-mist);
+}
+.agenda-page .note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #8a6a1e;
+  border-radius: 20px;
+  color: var(--agenda-navy);
+  background: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.agenda-page .note a:hover {
+  background: var(--agenda-mist);
+  text-decoration: underline;
+}
+.agenda-page .note a:focus-visible {
+  outline: 3px solid var(--agenda-navy);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .agenda-page .agenda-box { border-radius: 14px; }
+}
+</style>
 </head>
-<body>
+<body class="agenda-page">
 <header class="head"><div class="wrap">
 <a class="logo" href="index.html">Dra. Erika Sobrinho<small>Saúde mental e desenvolvimento infantil</small></a>
 <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -28,6 +86,10 @@
 <section class="page-top"><div class="wrap"><h1>Agendar consulta</h1><p class="lead">Consulte as datas e os horários disponíveis e escolha a opção desejada. A consulta será confirmada após a confirmação do pagamento.</p></div></section>
 <section class="agenda"><div class="wrap">
 <div class="agenda-box">
+<div class="agenda-heading">
+<h2>Atendimento on-line</h2>
+<p>Selecione uma opção no formulário abaixo.</p>
+</div>
 <iframe src="https://typebot.co/dra-erika-sobrinho" title="Agendamento da Clínica Dra. Erika Sobrinho" loading="lazy" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
 </div>
